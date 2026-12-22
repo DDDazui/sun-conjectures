@@ -1,0 +1,136 @@
+# Sun's conjectures: a proof and five counterexamples
+
+Two short notes on conjectures from Z.-W. Sun's book
+*New Conjectures in Number Theory and Combinatorics*
+(Harbin Institute of Technology Press, 2021):
+
+1. **A proof of Conjecture 11.26** — `papers/proof-11.26/`
+2. **Counterexamples to five conjectures: 12.16 (first part), 12.18(i),
+   12.18(ii), 12.19, 12.20** — `papers/counterexamples/`
+
+All assertions are backed by exact integer/rational computations
+(four Python 3 scripts, standard library only).
+
+---
+
+## 1. Proved: Conjecture 11.26
+
+**Statement** (Sun, 2018; book p. 254).
+Let $p \equiv 3 \pmod 4$ be a prime, $m = (p-1)/2$, let $\chi = (\frac{\cdot}{p})$
+be the Legendre symbol, $M = (\chi(i-j))_{1\le i,j\le m}$ and $J$ the all-ones
+$m\times m$ matrix. Then for every $x$
+
+$$\det(xJ + M) = x.$$
+
+**Proof chain.** $\det(xJ+M) = x\det(J+M)$ (rank-one perturbation, $m$ odd) →
+Jacobi complementary minor identity applied to $C = J_p + L_p$ → matrix
+determinant lemma (the relevant block is skew-symmetric of even order) →
+the classical evaluation
+
+$$\det\big(\chi(i-j)\big)_{0\le i,j\le (p-1)/2} = 1 \qquad (p\equiv 3\pmod 4),$$
+
+due to Carlitz (1959), see also Chapman (2004). The reduction itself is
+elementary and self-contained.
+
+**Files.** `papers/proof-11.26/proof_11_26.pdf` (4 pp.),
+`papers/proof-11.26/proof_11_26.tex`.
+**Preprint.** ChinaXiv: T202611.00133.
+**MSC:** Primary 11A15; Secondary 11C20, 15A15.
+
+---
+
+## 2. Disproved: five conjectures
+
+| Conjecture | Counterexample | Key numbers |
+|---|---|---|
+| **12.20** | infinite family for every prime $q\equiv 5\ (6)$: $L=6q$, $k=q+3$; smallest $q=5$: $\{0(2),0(3),1(3),0(5),1(5),2(5),3(5),29(30)\}$ | $\sum 1/n_s = \frac{13q-5}{6q}$; no subset sums to $1$ |
+| **12.18(i)** | $A=\{0(3),1(3),2(4),0(5),3(5),1(5),2(5),9(10),8(12)\}$ | $L=60$, $k=9$, $\sum n_s=52<|S(A)|=60$ |
+| **12.18(ii)** | $A=\{0(4),1(5),2(4),3(5),0(5),7(10),9(10)\}$ | $L=20$, $k=7$: $1/20\in S(A)$ but $3/20\notin S(A)$ |
+| **12.19** | $A=\{0(3),1(6),2(9),4(6),5(9),8(9)\}$ — an exact (disjoint) covering system | $L=18$, $k=6$: $|S(m)|\in\{16,17,18\}$ |
+| **12.16** (first part) | $p=2^{89}-1$ (and all Mersenne primes $p=2^q-1$) | $|N(p)-(1-1/e)p|/\sqrt p \approx 3.2\times 10^{12}$ |
+
+Here $a(n)$ denotes the class $a \bmod n$, and
+$S(A)=\{\{\sum_{s\in I}1/n_s\}:I\subseteq\{1,\dots,k\}\}$.
+
+Details, proofs and tables: `papers/counterexamples/counterexamples.pdf` (5 pp.).
+
+---
+
+## 3. Repository layout
+
+~~~
+.
+├── papers/
+│   ├── proof-11.26/
+│   │   ├── proof_11_26.tex
+│   │   └── proof_11_26.pdf
+│   └── counterexamples/
+│       ├── counterexamples.tex
+│       └── counterexamples.pdf
+├── scripts/
+│   ├── verify_11_26.py
+│   ├── verify_12_20.py
+│   ├── verify_12_18_19.py
+│   └── verify_12_16.py
+├── .github/workflows/verify.yml
+├── CITATION.cff
+├── LICENSE
+└── README.md
+~~~
+
+## 4. Reproduce the verification
+
+Requires Python 3.8+ (standard library only; no third-party packages).
+
+~~~bash
+python3 scripts/verify_11_26.py     # det(J+M)=1 and det(xJ+M)=x for p <= 139
+python3 scripts/verify_12_20.py     # the infinite family + smallest counterexample
+python3 scripts/verify_12_18_19.py  # the three covering-system counterexamples
+python3 scripts/verify_12_16.py     # the Mersenne-prime computation, Table 2
+~~~
+
+Each script prints its checks and ends with `ALL CHECKS PASSED`.
+A GitHub Actions workflow (`.github/workflows/verify.yml`) runs all four on
+every push.
+
+## 5. Rebuild the PDFs
+
+~~~bash
+cd papers/proof-11.26 && pdflatex proof_11_26.tex && pdflatex proof_11_26.tex
+cd ../counterexamples && pdflatex counterexamples.tex && pdflatex counterexamples.tex
+~~~
+
+Standard LaTeX (amsart / amsmath / amssymb / amsthm / geometry).
+The PDFs in the repository were compiled with Tectonic 0.17.
+
+## 6. Citation
+
+See `CITATION.cff`. If you use this work, please cite:
+
+> Jiaming Song. *Sun's conjectures: a proof and five counterexamples.*
+> GitHub repository, 2026.
+
+and the two notes separately:
+
+- J. Song, *A proof of Sun's conjecture on the determinant of
+  $x+(\frac{i-j}{p})$*, ChinaXiv preprint T202611.00133 (2026).
+- J. Song, *Counterexamples to five conjectures of Sun* (2026).
+
+## 7. License
+
+Text and code: CC BY 4.0 (see `LICENSE`).
+
+---
+
+## 中文摘要
+
+本仓库收录关于孙智伟《数论与组合中的新猜想》(2021) 的两篇短文：
+
+1. **证明猜想 11.26**（$p\equiv3\pmod4$）：
+   $\det(xJ+M)=x$。证明链：秩一扰动 → Jacobi 互补子式 → 行列式引理 →
+   经典 Legendre 符号行列式（Carlitz 1959；Chapman 2004）。
+2. **否证五条猜想**：12.16（第一式）、12.18(i)、12.18(ii)、12.19、12.20。
+   其中 12.20 对每个素数 $q\equiv5\ (6)$ 有无穷多反例；12.19 的反例是一个
+   $L=18$ 的完全覆盖系。
+
+所有断言均可用 `scripts/` 下的精确整数/有理数脚本复算。

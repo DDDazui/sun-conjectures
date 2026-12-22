@@ -1,0 +1,20 @@
+name: verify
+
+on: [push, pull_request]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify conjecture 11.26 numerics
+        run: python scripts/verify_11_26.py
+      - name: Verify counterexamples to 12.20
+        run: python scripts/verify_12_20.py
+      - name: Verify counterexamples to 12.18 and 12.19
+        run: python scripts/verify_12_18_19.py
+      - name: Verify counterexample to 12.16 (first part)
+        run: python scripts/verify_12_16.py

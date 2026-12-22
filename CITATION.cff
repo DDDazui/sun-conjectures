@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Sun's conjectures: a proof and five counterexamples"
+abstract: >-
+  A proof of Conjecture 11.26 from Z.-W. Sun's New Conjectures in Number
+  Theory and Combinatorics (2021), together with counterexamples to five
+  conjectures: 12.16 (first part), 12.18(i), 12.18(ii), 12.19 and 12.20.
+authors:
+  - family-names: Song
+    given-names: Jiaming
+    affiliation: "Capital Normal University, Beijing, China"
+    email: 1260501014@cnu.edu.cn
+license: CC-BY-4.0
+version: "1.0"
+date-released: "2026-12-22"
+repository-code: "https://github.com/<your-github-username>/sun-conjectures"
+keywords:
+  - Legendre symbol
+  - determinant
+  - covering system
+  - minimal covering system
+  - Mersenne prime

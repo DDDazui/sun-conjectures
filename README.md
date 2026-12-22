@@ -1,5 +1,13 @@
 # Sun's conjectures: a proof and five counterexamples
 
+> ### 在线阅读（渲染好的网页，点开即看）
+> **https://dddazui.github.io/sun-conjectures/**
+> · [猜想 11.26 的证明](https://dddazui.github.io/sun-conjectures/proof_11_26.html)
+> · [五个猜想的反例](https://dddazui.github.io/sun-conjectures/counterexamples.html)
+>
+> 网页版是 `docs/` 下的自包含 HTML（Unicode 排版，不依赖 MathJax）。
+> GitHub 的内嵌 PDF 预览在这些文件上不工作；PDF 也可在 `papers/` 下下载。
+
 Two short notes on conjectures from Z.-W. Sun's book
 *New Conjectures in Number Theory and Combinatorics*
 (Harbin Institute of Technology Press, 2021):
@@ -71,6 +79,10 @@ Details, proofs and tables: `papers/counterexamples/counterexamples.pdf` (5 pp.)
 │   ├── verify_12_20.py
 │   ├── verify_12_18_19.py
 │   └── verify_12_16.py
+├── docs/                          # GitHub Pages (在线可读的 HTML)
+│   ├── index.html
+│   ├── proof_11_26.html
+│   └── counterexamples.html
 ├── .github/workflows/verify.yml
 ├── CITATION.cff
 ├── LICENSE

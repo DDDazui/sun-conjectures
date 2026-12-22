@@ -1,23 +1,25 @@
-# Sun's conjectures: a proof and five counterexamples
+# Sun's conjectures: two proofs and five counterexamples
 
 > ### 在线阅读（渲染好的网页，点开即看）
 > **https://dddazui.github.io/sun-conjectures/**
 > · [猜想 11.26 的证明](https://dddazui.github.io/sun-conjectures/proof_11_26.html)
 > · [五个猜想的反例](https://dddazui.github.io/sun-conjectures/counterexamples.html)
+> · [猜想 11.24 的证明（余切行列式）](https://dddazui.github.io/sun-conjectures/proof_11_24.html)
 >
 > 网页版是 `docs/` 下的自包含 HTML（Unicode 排版，不依赖 MathJax）。
 > GitHub 的内嵌 PDF 预览在这些文件上不工作；PDF 也可在 `papers/` 下下载。
 
-Two short notes on conjectures from Z.-W. Sun's book
+Three notes on conjectures from Z.-W. Sun's book
 *New Conjectures in Number Theory and Combinatorics*
 (Harbin Institute of Technology Press, 2021):
 
 1. **A proof of Conjecture 11.26** — `papers/proof-11.26/`
 2. **Counterexamples to five conjectures: 12.16 (first part), 12.18(i),
    12.18(ii), 12.19, 12.20** — `papers/counterexamples/`
+3. **A proof of Conjecture 11.24 (cotangent determinant)** — `docs/proof_11_24.html`
 
 All assertions are backed by exact integer/rational computations
-(four Python 3 scripts, standard library only).
+(five Python 3 scripts, standard library only).
 
 ---
 
@@ -43,6 +45,24 @@ elementary and self-contained.
 **Files.** `papers/proof-11.26/proof_11_26.pdf` (4 pp.),
 `papers/proof-11.26/proof_11_26.tex`.
 **MSC:** Primary 11A15; Secondary 11C20, 15A15.
+
+---
+
+## 1b. Proved: Conjecture 11.24 (cotangent determinant)
+
+**Statement** (Sun, 2019; book Conjecture 11.24). For every odd $n>1$ and every
+primitive $n$-th root of unity $\zeta$,
+$$\sum_{\tau\in D(n-1)}\operatorname{sgn}(\tau)\prod_{j=1}^{n-1}\frac{1+\zeta^{j-\tau(j)}}{1-\zeta^{j-\tau(j)}}=(-1)^{(n-1)/2}\frac{((n-2)!!)^2}{n},$$
+where $D(n-1)$ is the set of derangements of $\{1,\dots,n-1\}$.  For
+$\zeta=e^{2\pi i/n}$ this is equivalent to the cotangent determinant identity
+$$\det\Big[\cot\frac{\pi(j-k)}{n}\Big]_{1\le j,k\le n-1}=\frac{((n-2)!!)^2}{n}\qquad(\text{zero diagonal}).$$
+
+**Proof idea.** The matrix $A$ is the $(0,0)$-cofactor of the circulant
+$C=(c_{(j-k)\bmod n})$ with $c_0=0$, $c_t=\cot(\pi t/n)$; its eigenvalues are
+$\lambda_0=0$ and $\lambda_r=i(2r-n)$ ($1\le r\le n-1$), so the cofactor
+formula $(1/n)\sum_r\prod_{s\ne r}\lambda_s$ collapses to
+$(1/n)\prod_{r=1}^{n-1}i(2r-n)=((n-2)!!)^2$. A readable proof (in Chinese) is
+at `docs/proof_11_24.html`; numerics at `scripts/verify_11_24.py`.
 
 ---
 

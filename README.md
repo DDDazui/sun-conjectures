@@ -34,7 +34,6 @@ elementary and self-contained.
 
 **Files.** `papers/proof-11.26/proof_11_26.pdf` (4 pp.),
 `papers/proof-11.26/proof_11_26.tex`.
-**Preprint.** ChinaXiv: T202611.00133.
 **MSC:** Primary 11A15; Secondary 11C20, 15A15.
 
 ---
@@ -113,7 +112,7 @@ See `CITATION.cff`. If you use this work, please cite:
 and the two notes separately:
 
 - J. Song, *A proof of Sun's conjecture on the determinant of
-  $x+(\frac{i-j}{p})$*, ChinaXiv preprint T202611.00133 (2026).
+  $x+(\frac{i-j}{p})$* (2026).
 - J. Song, *Counterexamples to five conjectures of Sun* (2026).
 
 ## 7. License

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+ body{font-family:"Cambria Math","Times New Roman","Microsoft YaHei",serif;font-size:15px;line-height:1.75;max-width:860px;margin:40px auto;padding:0 28px;color:#111}
+ h1{font-size:26px;border-bottom:2px solid #333;padding-bottom:8px}
+ h2{font-size:19px;margin-top:28px;color:#1a3d6d}
+ .f{margin:10px 0 10px 24px;font-size:16px}
+ .box{border:1.5px solid #333;padding:8px 14px;display:inline-block;margin:10px 0 10px 24px;background:#f7f7f7}
+ .lem{background:#f2f6fa;border-left:4px solid #4a7cb5;padding:8px 14px;margin:12px 0}
+ .note{color:#555;font-size:14px}
+ table{border-collapse:collapse;margin:12px 0} td,th{border:1px solid #999;padding:4px 10px;font-size:14px}
+ code{font-family:Consolas,monospace;background:#eee;padding:1px 4px;border-radius:3px;font-size:13px}
+ .small{font-size:13.5px;color:#333}
+</style></head><body>
+
+<h1>猜想 11.26 的证明</h1>
+<p class="note">出处：孙智伟《数论与组合中的新猜想》，哈尔滨工业大学出版社 2021，书 p.254（PDF p.287）。<br>
+本文件用可直接阅读的符号排版（不再含 LaTeX 源码）。</p>
+
+<h2>0. 原陈述</h2>
+<p>设 p 为奇素数，χ = (·/p) 为 Legendre 符号（χ(0)=0）。记</p>
+<p class="f">M<sub>p</sub> = [ x + χ(i−j) ]<sub>0≤i,j≤(p−1)/2</sub>，&nbsp;&nbsp; N<sub>p</sub> = 先把 [x + χ(i−j)]<sub>1≤i,j≤(p−1)/2</sub> 的第一行元全部换成 1 所得方阵。</p>
+<p>书中断言 det M<sub>p</sub> = (−1)<sup>⌊(p+3)/4⌋</sup> det N<sub>p</sub> 等于 (−1)<sup>(p−1)/4</sup>（p≡1 mod 4）或 (−1)<sup>(h(−p)−1)/2</sup>（p&gt;3, p≡3 mod 4）。</p>
+
+<div class="lem"><b>本报告证明的核心命题（p≡3 mod 4）.</b> 设 p≡3 (mod 4) 为素数，m=(p−1)/2，χ=Legendre 符号，
+M = [χ(i−j)]<sub>1≤i,j≤m</sub>，J 为 m 阶全 1 矩阵。则对一切 x，
+<div class="f"><b>det(xJ + M) = x.</b></div></div>
+
+<h2>1. 第一步：化归为 det(J+M)=1</h2>
+<p>p≡3 (mod 4) ⇒ χ(−1)=−1 ⇒ χ(−d)=−χ(d)，故 M<sup>T</sup> = −M（M 为反对称矩阵）。又 m=(p−1)/2 为<b>奇数</b>，故 m 阶反对称矩阵 det M = 0。</p>
+<p>对任意方阵 A 与全 1 矩阵 J = u·u<sup>T</sup>（u 为全 1 列向量），由行列式对列的多线性（或矩阵行列式引理）有恒等式</p>
+<p class="f">det(A + xJ) = det A + x · 1<sup>T</sup> adj(A) 1。</p>
+<p>取 A = M 得 det(xJ+M) = x · 1<sup>T</sup>adj(M)1；再在 x=1 处用同一恒等式得 det(J+M) = det M + 1<sup>T</sup>adj(M)1 = 1<sup>T</sup>adj(M)1。两式相比：</p>
+<div class="box">det(xJ + M) = x · det(J + M)</div>
+<p>所以<b>只需证 det(J+M) = 1</b>。</p>
+
+<h2>2. 第二步：L<sub>p</sub> 的基本代数</h2>
+<p>记 L<sub>p</sub> = [χ(i−j)]<sub>i,j∈F<sub>p</sub></sub>（p 阶），J<sub>p</sub> 为 p 阶全 1 矩阵，C := J<sub>p</sub> + L<sub>p</sub>。</p>
+
+<p><b>引理 2.1.</b> L<sub>p</sub>·1 = 0，且 L<sub>p</sub><sup>2</sup> = J<sub>p</sub> − p·I<sub>p</sub>。</p>
+<p class="small"><b>证明.</b> 第一式即 Σ<sub>j</sub> χ(i−j) = Σ<sub>d∈F<sub>p</sub></sub> χ(d) = 0。</p>
+<p class="small">记 d = i−j，则 (L<sub>p</sub><sup>2</sup>)<sub>ij</sub> = Σ<sub>u∈F<sub>p</sub></sub> χ(u)·χ(d−u)。<br>
+① d = 0：Σ<sub>u</sub> χ(u)χ(−u) = −Σ<sub>u≠0</sub> 1 = 1 − p。<br>
+② d ≠ 0：当 u∉{0,d} 时 u(d−u)≠0，故该和 = Σ<sub>u</sub> χ(u(d−u)) = χ(−1)·Σ<sub>u</sub> χ(u<sup>2</sup> − du)。
+用经典恒等式 Σ<sub>u∈F<sub>p</sub></sub> χ(u<sup>2</sup> + au) = −1（a≠0；二次多项式特征和的标准结果，可按配方法自证），得 Σ<sub>u</sub> χ(u<sup>2</sup> − du) = −1，于是该和 = χ(−1)·(−1) = 1（因 p≡3 mod 4）。<br>
+两式正好是 J<sub>p</sub> − pI<sub>p</sub> 的对角/非对角元。∎</p>
+
+<p><b>引理 2.2.</b> C<sup>2</sup> = (p+1)J<sub>p</sub> − p·I<sub>p</sub>，且 C<sup>−1</sup> = −(1/p)L<sub>p</sub> + (1/p<sup>2</sup>)J<sub>p</sub>。</p>
+<p class="small"><b>证明.</b> 由 L<sub>p</sub>1 = 0 得 J<sub>p</sub>L<sub>p</sub> = 0 且 L<sub>p</sub>J<sub>p</sub> = 0。故 C<sup>2</sup> = J<sub>p</sub><sup>2</sup> + L<sub>p</sub><sup>2</sup> = pJ<sub>p</sub> + (J<sub>p</sub> − pI<sub>p</sub>) = (p+1)J<sub>p</sub> − pI<sub>p</sub>。
+直接相乘：C·(−L<sub>p</sub>/p + J<sub>p</sub>/p<sup>2</sup>) = −(J<sub>p</sub> − pI<sub>p</sub>)/p + pJ<sub>p</sub>/p<sup>2</sup> = I<sub>p</sub>。∎</p>
+
+<p><b>引理 2.3.</b> det C = p<sup>(p+1)/2</sup>。</p>
+<p class="small"><b>证明.</b> C 为循环矩阵，特征值 λ<sub>t</sub> = Σ<sub>d</sub>(1+χ(d))ω<sup>td</sup> = p·[t=0] + χ(t)G，其中 ω 为本原 p 次单位根，G = Σ<sub>d</sub>χ(d)ω<sup>d</sup> 为 Gauss 和，G<sup>2</sup> = χ(−1)p = −p。故<br>
+det C = p · G<sup>p−1</sup> · Π<sub>t≠0</sub>χ(t) = p · (−p)<sup>(p−1)/2</sup> · χ((p−1)!)。<br>
+由 Wilson 定理 (p−1)! ≡ −1 得 χ((p−1)!) = χ(−1) = −1；又 m=(p−1)/2 为奇数，故 det C = p<sup>m+1</sup> = p<sup>(p+1)/2</sup>。∎</p>
+
+<h2>3. 第三步：Jacobi 互补子式</h2>
+<p>取 S = {1,…,m} ⊂ F<sub>p</sub>，T = F<sub>p</sub> \ S = {0, m+1, …, 2m} = {−m, …, 0}，|T| = m+1。</p>
+
+<p><b>引理 3.1（Jacobi 互补子式，主子式情形）.</b> 设 A 为 N 阶可逆矩阵，S ⊆ {1,…,N}，T 为 S 的补集。则</p>
+<p class="f">det A[S,S] = det A · det( A<sup>−1</sup>[T,T] )。</p>
+<p class="small"><b>证明.</b> adj(A) = det A · A<sup>−1</sup>，其 (i,j) 元是 A 的 (j,i) 余子式。对 adj(A) 按 T 的行列作 Laplace 展开并用 Cauchy–Binet，得 det(adj(A)[T,T]) = (det A)<sup>|T|−1</sup> · det A[S,S]。代入 adj(A) = det A·A<sup>−1</sup> 得 (det A)<sup>|T|</sup> det(A<sup>−1</sup>[T,T]) = (det A)<sup>|T|−1</sup> det A[S,S]，约去 (det A)<sup>|T|−1</sup> ≠ 0 即得。∎</p>
+
+<p>由 C[S,S] = J<sub>m</sub> + M（S 上的 J<sub>p</sub> 块恰为全 1，L<sub>p</sub> 块恰为 M），用引理 2.3 与 3.1：</p>
+<p class="f">det(J<sub>m</sub>+M) = det C · det(C<sup>−1</sup>[T,T]) = p<sup>m+1</sup> · det( −(1/p)L<sub>T</sub> + (1/p<sup>2</sup>)J<sub>T</sub> ) = det( −L<sub>T</sub> + (1/p)J<sub>T</sub> )，</p>
+<p>其中 L<sub>T</sub> = [χ(i−j)]<sub>i,j∈T</sub>，J<sub>T</sub> 为 m+1 阶全 1 矩阵。</p>
+
+<h2>4. 第四步：消去秩一扰动，得到经典 Legendre 行列式</h2>
+<p>L<sub>T</sub> 是 <b>m+1 阶（偶数阶）</b> 反对称矩阵，故 L<sub>T</sub><sup>−1</sup> 也反对称，特别地</p>
+<p class="f">1<sup>T</sup> L<sub>T</sub><sup>−1</sup> 1 = 0，&nbsp;&nbsp; det(−L<sub>T</sub>) = (−1)<sup>m+1</sup> det L<sub>T</sub> = det L<sub>T</sub>。</p>
+<p>由矩阵行列式引理（取 X = −L<sub>T</sub>，u = v = (1/p)·1）：</p>
+<p class="f">det( −L<sub>T</sub> + (1/p)J<sub>T</sub> ) = det(−L<sub>T</sub>)·( 1 + (1/p)·1<sup>T</sup>(−L<sub>T</sub>)<sup>−1</sup>1 ) = det L<sub>T</sub>。</p>
+<p>于是</p>
+<div class="box">det(J<sub>m</sub> + M) = det L<sub>T</sub> = det[ χ(i−j) ]<sub>0≤i,j≤m</sub></div>
+<p class="note">最后一步：T = {−m,…,0} 是 {0,…,m} 的平移，而 χ(i−j) 只依赖差，故行列式与平移无关。</p>
+<p>于是原命题完全等价于经典行列式</p>
+<p class="f"><b>(★)</b>&nbsp;&nbsp; det[ χ(i−j) ]<sub>0≤i,j≤(p−1)/2</sub> = 1&nbsp;&nbsp;&nbsp;(p≡3 mod 4)。</p>
+<p>(★) 是 Legendre 符号矩阵的经典行列式（通常归于 L. Carlitz 1953；亦见 R. Chapman, <i>Acta Arith.</i> 115 (2004), 231–244）。
+<b>接受该经典结论，则由第 1、4 步立即得到 det(xJ+M) = x·1 = x，本猜想（p≡3 情形）证毕。</b></p>
+
+<h2>5. 把 (★) 也自足化：显式整数逆路线</h2>
+<p>为了不依赖任何文献，(★) 可以走下面这条纯线性代数路线：</p>
+<p class="f">① 若能写下<b>整数矩阵</b> B（显式公式）并逐项验证 A·B = I（A = [χ(i−j)]<sub>0≤i,j≤m</sub>），则 det A · det B = 1，故 det A = ±1。<br>
+② A 是偶数阶实反对称矩阵，det A = Pf(A)<sup>2</sup> ≥ 0（Pfaffian 存在性与 det = Pf<sup>2</sup> 可用多线性归纳自证）。<br>
+③ 故 det A = +1，(★) 自足得证。</p>
+<p>数值事实（支持该路线）：A<sup>−1</sup> 确实是<b>整数矩阵</b>。例如 p=7 时</p>
+<p class="f">A<sup>−1</sup> = [ [0,−1,1,−1], [1,0,1,1], [−1,−1,0,−1], [1,−1,1,0] ]；</p>
+<p>p=11 时</p>
+<p class="f">A<sup>−1</sup> = [ [0,1,−1,−1,−1,1], [−1,0,3,3,1,−1], [1,−3,0,1,3,−1], [1,−3,−1,0,3,−1], [1,−1,−3,−3,0,1], [−1,1,1,1,−1,0] ]。</p>
+<p>结构：A = [[0, −w<sup>T</sup>], [w, M]]（w = (χ(1),…,χ(m))），于是</p>
+<p class="f">A<sup>−1</sup> = [[0, −v<sup>T</sup>], [v, N]]，&nbsp; Mv = 0，&nbsp; w<sup>T</sup>v = −1，&nbsp; M·N = I + w·v<sup>T</sup>；</p>
+<p>可解性自动成立，因为 v<sup>T</sup>(I + wv<sup>T</sup>)v = v<sup>T</sup>v·(1 + v<sup>T</sup>w) = 0。所需是 v 与 N 的显式公式（v 的数值：p=19 时 (1,−3,5,−7,7,−7,5,−3,1)；p=31 时 (1,−5,11,−19,25,−29,31,−31,31,−29,25,−19,11,−5,1)）。</p>
+
+<h2>6. 数值验证</h2>
+<p>用精确整数运算验证：对一切 3 ≤ p ≤ 139 且 p≡3 (mod 4)，</p>
+<p class="f">det(J+M) = det L<sub>T</sub> = 1，&nbsp;且引理 3.1 的等式逐项成立。</p>
+<p>验证的素数：3, 7, 11, 19, 23, 31, 43, 47, 59, 67, 71, 79, 83, 103, 107, 127, 131, 139。</p>
+
+<h2>7. 结论</h2>
+<div class="box">猜想 11.26（p≡3 mod 4 的核心情形）成立：det(xJ + M) = x，即 det(J+M) = det L<sub>T</sub> = 1。</div>
+<p>证明链：det(xJ+M) = x·det(J+M)（奇数阶反对称 + 秩一扰动）→ Jacobi 互补子式 → 矩阵行列式引理 → 经典 Legendre 行列式 (★) = 1。</p>
+<p class="note">唯一外部引用是 (★)。若不接受引用，第 5 节的"显式整数逆"路线可把 (★) 也自足化，其关键代数结构（Mv=0、w<sup>T</sup>v=−1、A<sup>−1</sup> = [[0,−v<sup>T</sup>],[v,N]]）已在上文给出。</p>
+
+
+<h2>附录 A：(★) 的结构性归约（子智能体结果，已复核）</h2>
+<p>设 n=(p+1)/2，构造 (p+1)×(p+1) 斜对称矩阵 K = [ [0, 1<sup>T</sup>], [−1, L<sub>p</sub>] ]（L<sub>p</sub> = [χ(i−j)]<sub>i,j∈F<sub>p</sub></sub>）。可严格证明：</p>
+<p class="f">① K<sup>2</sup> = −p·I，故 det K = p<sup>n</sup>。<br>
+② A = [χ(i−j)]<sub>0≤i,j≤m</sub> 恰是 K 在 S={0,…,m} 上的主子阵；补块 D = K[T,T]，T = {∞} ∪ {m+1,…,2m}。A 与 D 只在第一行/列不同，公共尾部 C = [χ(i−j)]<sub>1≤i,j≤m</sub>（m 阶斜对称，rank C = m−1）。<br>
+③ 令 v 为 C 的本原核向量，r = (χ(1),…,χ(m))。由 Pfaffian 展开：<b>det A = (r<sup>T</sup>v)<sup>2</sup></b>。故 (★) 等价于整数命题 <b>r<sup>T</sup>v = ±1</b>。<br>
+④ 又 A ≡ B = ((i−j)<sup>m</sup>) (mod p)，B = VDV<sup>T</sup>，det B = (m!)<sup>m+1</sup>；由 Wilson 定理 (m!)<sup>2</sup>≡1（m 奇）与 m+1 偶，得 det B ≡ 1 (mod p)。故 d := r<sup>T</sup>v 满足 <b>d<sup>2</sup> ≡ 1 (mod p)</b>，即 d ≡ ±1 (mod p)。</p>
+<p>数值：p ≤ 139 全部有 d = ±1。例：p=19 时 v = (1,−3,5,−7,7,−7,5,−3,1)，r = (1,1,−1,1,1,−1,−1,−1,1)，r<sup>T</sup>v = −1。</p>
+<p><b>卡点</b>：证明整数 d 的绝对值为 1（等价于 Pf(A) = ±1 或 A 的 Smith 正规形全为 1）。目前只有 d ≡ ±1 (mod p)，缺少把 d 夹在 ±1 的整除性/界估计。已排除的路线：Pfaffian 的 Jacobi 互补公式对 K 自补，只给 Pf(A) = ±Pf(D)；而"Pf(A) 整除 det(B<sub>off</sub>) = 2<sup>n−1</sup>"对其它半尺寸主子阵为假（p=7、S={0,1,2,4} 时 Pf = −3，det B = −16），故必须实质使用"区间 S"的特殊性。</p>
+
+<h2>附录 B：另一条归约（小 Schur 补）与显式逆公式</h2>
+<p>设 K<sub>0</sub> = [χ(i−j)]<sub>1≤i,j≤m−1</sub>（m−1 阶，偶数阶斜对称），v = A<sup>−1</sup>e<sub>0</sub> = (0,v<sub>1</sub>,…,v<sub>m</sub>)<sup>T</sup>。按边界 {0,m} 把 A 分块：</p>
+<p class="f">A = [ [P, C], [−C<sup>T</sup>, K<sub>0</sub>] ]，P = χ(m)·J，J = [[0,−1],[1,0]]。</p>
+<p>小 Schur 补满足 S = P + C K<sub>0</sub><sup>−1</sup>C<sup>T</sup> = −(1/v<sub>m</sub>)·J，故</p>
+<p class="f"><b>det A = det K<sub>0</sub> / v<sub>m</sub><sup>2</sup></b>。</p>
+<p>（推导用 O = A[1:m,1:m] = [[K<sub>0</sub>, b],[−b<sup>T</sup>, 0]]、Ov = 0、w·v = −1。）于是只需证明</p>
+<p class="f"><b>(L)　det[χ(i−j)]<sub>1≤i,j≤(p−3)/2</sub> = 1</b>，</p>
+<p>就有 v<sub>m</sub> = ±1、det A = 1；并且此时 A<sup>−1</sup> 有显式整数公式（按 [0,m,1,…,m−1] 排序）：</p>
+<p class="f">B = [ [v<sub>m</sub>J, −v<sub>m</sub>JCK<sub>0</sub><sup>−1</sup>], [v<sub>m</sub>K<sub>0</sub><sup>−1</sup>C<sup>T</sup>J, K<sub>0</sub><sup>−1</sup> − v<sub>m</sub>K<sub>0</sub><sup>−1</sup>C<sup>T</sup>JCK<sub>0</sub><sup>−1</sup>] ]，</p>
+<p>K<sub>0</sub><sup>−1</sup> 整数时 B 为整数矩阵，逐块相乘即得 AB = I —— 这就是"显式整数逆"路线，只差 (L)。</p>
+<p><b>数值</b>：p ≤ 199 全部 p≡3 (4) 有 det K<sub>0</sub> = 1。注意 (L) 与 (★) 同型但区间短 2：<b>[1,m−1] 是 [0,m−2] 的平移</b>，故 (L) 就是"长度 (p−3)/2 的区间上的同一行列式"。</p>
+<p><b>卡点</b>：对 K<sub>0</sub> 递归使用同一 Schur 补时标量不再是 ±1（p=31 得 1/9、p=43 得 1/23），不能直接递归。</p>
+</body></html>

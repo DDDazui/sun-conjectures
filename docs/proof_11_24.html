@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>猜想 11.24 的证明（余切行列式）</title>
+<style>
+ body{font-family:"Cambria Math","Times New Roman","Microsoft YaHei",serif;font-size:15px;line-height:1.75;max-width:860px;margin:40px auto;padding:0 28px;color:#111}
+ h1{font-size:26px;border-bottom:2px solid #333;padding-bottom:8px}
+ h2{font-size:19px;margin-top:28px;color:#1a3d6d}
+ .f{margin:10px 0 10px 24px;font-size:16px}
+ .box{border:1.5px solid #333;padding:8px 14px;display:inline-block;margin:10px 0 10px 24px;background:#f7f7f7}
+ .lem{background:#f2f6fa;border-left:4px solid #4a7cb5;padding:8px 14px;margin:12px 0}
+ .note{color:#555;font-size:14px}
+ .pf{color:#333}
+ table{border-collapse:collapse;margin:12px 0} td,th{border:1px solid #999;padding:4px 10px;font-size:14px}
+ code{font-family:Consolas,monospace;background:#eee;padding:1px 4px;border-radius:3px;font-size:13px}
+</style></head><body>
+
+<h1>猜想 11.24 的证明（余切行列式）</h1>
+<p class="note">出处：孙智伟《数论与组合中的新猜想》，哈尔滨工业大学出版社 2021，猜想 11.24（书 p.251 附近）。<br>
+本页是该证明的完整可读版本，并附数值核验。相关的原始手稿未收入本仓库。</p>
+
+<h2>0. 原陈述</h2>
+<p>设 n &gt; 1 为奇数，ζ 为本原 n 次单位根，D(n−1) 为 {1,…,n−1} 上无不动点的置换（错排）之集。则</p>
+<p class="f">Σ<sub>τ∈D(n−1)</sub> sgn(τ) Π<sub>j=1</sub><sup>n−1</sup> (1 + ζ<sup>j−τ(j)</sup>)/(1 − ζ<sup>j−τ(j)</sup>) = (−1)<sup>(n−1)/2</sup> ((n−2)!!)<sup>2</sup> / n . &nbsp;&nbsp;(1)</p>
+<p>其中 (n−2)!! = 1·3·…·(n−2)。</p>
+<p>取 ζ = e<sup>2πi/n</sup> 时，由 (1+ω<sup>m</sup>)/(1−ω<sup>m</sup>) = i·cot(πm/n)（ω=e<sup>2πi/n</sup>，m≢0 mod n）可知 (1) 等价于余切行列式恒等式</p>
+<p class="f">det[ cot(π(j−k)/n) ]<sub>1≤j,k≤n−1</sub> = ((n−2)!!)<sup>2</sup> / n &nbsp;&nbsp;（j=k 时取 0）。&nbsp;&nbsp;(2)</p>
+
+<h2>1. 第一步：把错排和化成行列式</h2>
+
+<p><b>引理 1.</b> 设 ω = e<sup>2πi/n</sup>，m ≢ 0 (mod n)。则 cot(πm/n) = −i·(1+ω<sup>m</sup>)/(1−ω<sup>m</sup>)。</p>
+<p class="pf"><b>证明.</b> 由 cot x = i(e<sup>2ix</sup>+1)/(e<sup>2ix</sup>−1) 取 x = πm/n，e<sup>2ix</sup> = ω<sup>m</sup>。∎</p>
+
+<p>设 ζ = ω<sup>u</sup>，gcd(u,n)=1。令</p>
+<p class="f">a<sup>(u)</sup><sub>jk</sub> = cot(πu(j−k)/n) (j≠k),&nbsp;&nbsp; a<sup>(u)</sup><sub>jj</sub> = 0,&nbsp;&nbsp; A<sup>(u)</sup> = (a<sup>(u)</sup><sub>jk</sub>)<sub>1≤j,k≤n−1</sub>.</p>
+<p>对 τ ∈ D(n−1)，因 0 &lt; |j−τ(j)| &lt; n，有 j−τ(j) ≢ 0 (mod n)，故由引理 1</p>
+<p class="f">Π<sub>j=1</sub><sup>n−1</sup> (1+ζ<sup>j−τ(j)</sup>)/(1−ζ<sup>j−τ(j)</sup>) = i<sup>n−1</sup> Π<sub>j=1</sub><sup>n−1</sup> a<sup>(u)</sup><sub>j,τ(j)</sub>.</p>
+<p>由行列式定义，det A<sup>(u)</sup> = Σ<sub>τ∈S<sub>n−1</sub></sub> sgn(τ) Π<sub>j</sub> a<sup>(u)</sup><sub>j,τ(j)</sub>，
+而有不动点的 τ 对应的项因 a<sup>(u)</sup><sub>jj</sub>=0 为零，故求和可限制在 D(n−1) 上：</p>
+<p class="f">Σ<sub>τ∈D(n−1)</sub> sgn(τ) Π<sub>j</sub> (1+ζ<sup>j−τ(j)</sup>)/(1−ζ<sup>j−τ(j)</sup>) = i<sup>n−1</sup> det A<sup>(u)</sup>. &nbsp;&nbsp;(3)</p>
+<p>由 i<sup>n−1</sup> = (−1)<sup>(n−1)/2</sup>，(3) 说明：猜想 (1)（对 ζ=ω<sup>u</sup>）等价于</p>
+<p class="f">det A<sup>(u)</sup> = ((n−2)!!)<sup>2</sup> / n . &nbsp;&nbsp;(4)</p>
+
+<h2>2. 两条预备引理</h2>
+
+<p><b>引理 2.</b> 设 ω 为本原 n 次单位根，n ≥ 2。则 Σ<sub>t=1</sub><sup>n−1</sup> 1/(1−ω<sup>t</sup>) = (n−1)/2。</p>
+<p class="pf"><b>证明.</b> f(z)=Π<sub>t=1</sub><sup>n−1</sup>(z−ω<sup>t</sup>) = (z<sup>n</sup>−1)/(z−1) = 1+z+…+z<sup>n−1</sup>。
+取对数导数：Σ<sub>t</sub> 1/(z−ω<sup>t</sup>) = f′(z)/f(z)。令 z=1：f(1)=n，f′(1)=Σ<sub>k=1</sub><sup>n−1</sup>k = n(n−1)/2，
+故左端 = (n−1)/2。∎</p>
+
+<p><b>引理 3（循环矩阵的余子式）.</b> 设 C = (c<sub>(j−k) mod n</sub>)<sub>j,k∈Z/nZ</sub> 为 n 阶循环矩阵，
+其特征值（按重数计）为 λ<sub>r</sub> = Σ<sub>t=0</sub><sup>n−1</sup> c<sub>t</sub> ω<sup>−rt</sup>（r∈Z/nZ）。则</p>
+<p class="f">cof<sub>00</sub>(C) = (1/n) Σ<sub>r=0</sub><sup>n−1</sup> Π<sub>s≠r</sub> λ<sub>s</sub> . &nbsp;&nbsp;(5)</p>
+<p class="pf"><b>证明.</b> 若所有 λ<sub>r</sub>≠0：adj(C)=det(C)·C<sup>−1</sup>，而
+C<sup>−1</sup> = (1/n) Σ<sub>r</sub> λ<sub>r</sub><sup>−1</sup> V<sub>r</sub>，其中 (V<sub>r</sub>)<sub>jk</sub> = ω<sup>−r(j−k)</sup> 为谱投影；故
+adj(C)<sub>jk</sub> = (1/n) Σ<sub>r</sub> (Π<sub>s≠r</sub> λ<sub>s</sub>) ω<sup>−r(j−k)</sup>。取 j=k=0 得 (5)。
+两端都是 c<sub>0</sub>,…,c<sub>n−1</sub> 的多项式，而"λ<sub>r</sub> 全非零"是 C<sup>n</sup> 中的非空 Zariski 开集，
+故 (5) 对一切循环矩阵成立（或对 C+εI 用上述论证再令 ε→0）。∎</p>
+
+<h2>3. 主要定理的证明</h2>
+<p>以下设 n &gt; 1 为奇数，m = n−1。在 Z/nZ 上定义</p>
+<p class="f">c<sub>0</sub> = 0,&nbsp;&nbsp; c<sub>t</sub> = cot(πt/n) (1 ≤ t ≤ n−1),&nbsp;&nbsp; C = (c<sub>(j−k) mod n</sub>).</p>
+<p>（cot 以 π 为周期，故 c<sub>t</sub> 只依赖 t mod n，c<sub>t</sub> 定义良好。）</p>
+
+<p><b>引理 4.</b> det A = cof<sub>00</sub>(C)。</p>
+<p class="pf"><b>证明.</b> 删去 C 的第 0 行与第 0 列，所得 m×m 子矩阵的行、列指标为 1,…,n−1，其 (j,k) 元为
+c<sub>(j−k) mod n</sub> = cot(π(j−k)/n) (j≠k)，c<sub>0</sub>=0 (j=k)，恰为 A；
+余子式符号 (−1)<sup>0+0</sup>=1。∎</p>
+
+<p><b>引理 5（C 的谱）.</b> λ<sub>0</sub> = 0，且 λ<sub>r</sub> = i(2r−n)（1 ≤ r ≤ n−1）。</p>
+<p class="pf"><b>证明.</b> (a) r=0：把 t 与 n−t 配对，cot(π(n−t)/n) = −cot(πt/n)，得 λ<sub>0</sub>=0。<br>
+(b) 1 ≤ r ≤ n−1：由引理 1，cot(πt/n) = i(ω<sup>t</sup>+1)/(ω<sup>t</sup>−1)，故</p>
+<p class="f">λ<sub>r</sub> = i Σ<sub>t=1</sub><sup>n−1</sup> ((ω<sup>t</sup>+1)/(ω<sup>t</sup>−1)) ω<sup>−rt</sup>
+= i( Σ<sub>t=1</sub><sup>n−1</sup> ω<sup>−rt</sup> + 2S<sub>r</sub> ) = i(−1 + 2S<sub>r</sub>),</p>
+<p>其中 S<sub>r</sub> := Σ<sub>t=1</sub><sup>n−1</sup> ω<sup>−rt</sup>/(ω<sup>t</sup>−1)，这里用了 Σ<sub>t=1</sub><sup>n−1</sup> ω<sup>−rt</sup> = −1（1≤r≤n−1）。
+由引理 2，S<sub>0</sub> = −(n−1)/2。又</p>
+<p class="f">ω<sup>−rt</sup>/(ω<sup>t</sup>−1) = ω<sup>−(r+1)t</sup> + ω<sup>−(r+1)t</sup>/(ω<sup>t</sup>−1),</p>
+<p>对 t 求和：当 1 ≤ r+1 ≤ n−1 时 Σ<sub>t=1</sub><sup>n−1</sup> ω<sup>−(r+1)t</sup> = −1，于是
+S<sub>r</sub> = −1 + S<sub>r+1</sub>，即 S<sub>r+1</sub> = S<sub>r</sub> + 1。
+由此 S<sub>r</sub> = S<sub>0</sub> + r = r − (n−1)/2，代回得 λ<sub>r</sub> = i(−1 + 2r − (n−1)) = i(2r−n)。∎</p>
+
+<p>现在由引理 3、4、5，并注意 λ<sub>0</sub>=0 使 (5) 中 r≠0 的项全为 0：</p>
+<p class="f">det A = cof<sub>00</sub>(C) = (1/n) Π<sub>r=1</sub><sup>n−1</sup> λ<sub>r</sub> = (1/n) Π<sub>r=1</sub><sup>n−1</sup> i(2r−n).</p>
+<p>当 r 遍历 1,…,n−1 时，2r−n 取遍 −(n−2), −(n−4), …, n−2：绝对值 1,3,…,n−2 各出现两次，符号一正一负；
+负号个数恰为 (n−1)/2。于是</p>
+<p class="f">Π<sub>r=1</sub><sup>n−1</sup> (2r−n) = (−1)<sup>(n−1)/2</sup> ((n−2)!!)<sup>2</sup>，&nbsp;&nbsp; i<sup>n−1</sup> = (−1)<sup>(n−1)/2</sup>,</p>
+<p class="f">Π<sub>r=1</sub><sup>n−1</sup> i(2r−n) = (−1)<sup>(n−1)/2</sup>·(−1)<sup>(n−1)/2</sup> ((n−2)!!)<sup>2</sup> = ((n−2)!!)<sup>2</sup>.</p>
+<p>代入即得 det A = ((n−2)!!)<sup>2</sup>/n，即 (2)。再由 (3)（u=1，ζ=ω）：</p>
+<p class="f">Σ<sub>τ∈D(n−1)</sub> sgn(τ) Π<sub>j</sub> (1+ζ<sup>j−τ(j)</sup>)/(1−ζ<sup>j−τ(j)</sup>) = i<sup>n−1</sup>·((n−2)!!)<sup>2</sup>/n = (−1)<sup>(n−1)/2</sup> ((n−2)!!)<sup>2</sup>/n.</p>
+<p>这正是 (1)。</p>
+
+<h2>4. 任意本原 n 次单位根</h2>
+<p>设 ζ = ω<sup>u</sup>，gcd(u,n)=1。相应矩阵为 A<sup>(u)</sup>，其循环矩阵的符号为 c<sup>(u)</sup><sub>t</sub> = c<sub>ut</sub>，于是</p>
+<p class="f">λ<sup>(u)</sup><sub>r</sub> = Σ<sub>t=0</sub><sup>n−1</sup> c<sub>ut</sub> ω<sup>−rt</sup> = Σ<sub>s=0</sub><sup>n−1</sup> c<sub>s</sub> ω<sup>−r u<sup>−1</sup> s</sup> = λ<sub>r u<sup>−1</sup></sub>,</p>
+<p>即 {λ<sup>(u)</sup><sub>r</sub>} 只是 {λ<sub>r</sub>} 的一个置换（r ↦ r u<sup>−1</sup>），且 λ<sup>(u)</sup><sub>0</sub> = λ<sub>0</sub> = 0。因此
+Π<sub>s≠0</sub> λ<sup>(u)</sup><sub>s</sub> = Π<sub>s≠0</sub> λ<sub>s</sub>，det A<sup>(u)</sup> = (1/n) Π<sub>s≠0</sub> λ<sup>(u)</sup><sub>s</sub> = ((n−2)!!)<sup>2</sup>/n。
+结合第 1 步，猜想 (1) 对每个本原 n 次单位根成立。∎</p>
+
+<h2>5. 数值核验</h2>
+<p>用高精度（mpmath，40–60 位）独立核验：</p>
+<ul>
+<li>恒等式 (2)：n=3,5,…,21 直接计算 det A 与闭式 ((n−2)!!)<sup>2</sup>/n 对比，偏差 &lt; 1e−24（n≤21 用 60 位复算 &lt; 1e−43）；</li>
+<li>错排和 (1)：n=3,5,7,9 逐一枚举错排并求和，与右端吻合；</li>
+<li>特征值公式 λ<sub>r</sub>=i(2r−n)：n=5,7,9,11 直接按定义计算 λ<sub>r</sub> 验证。</li>
+</ul>
+<p>仓库中的 <code>scripts/verify_11_24.py</code>（仅用标准库）复算上面三项（n≤21 的行列式、n≤11 的谱、n≤9 的错排和）。</p>
+
+<h2>6. 几点注记</h2>
+<ul>
+<li><b>斜对称性</b>：A 是实斜对称矩阵（a<sub>kj</sub> = −a<sub>jk</sub>，对角线 0），n−1 为偶数，故
+det A = Pf(A)<sup>2</sup> ≥ 0，且 |Pf(A)| = (n−2)!!/√n。</li>
+<li><b>为什么 tan 型不能用这一招</b>：tan 型矩阵的元素依赖 j+k（Hankel 型），没有循环结构，不能按本文嵌入循环矩阵。</li>
+<li><b>方法实质</b>：只用了两点——符号序列 c<sub>t</sub> 的离散 Fourier 变换可以显式求出，以及其中一个特征值恰为 0；
+于是余子式公式 (5) 的求和中只剩一项，行列式化为显式乘积。</li>
+</ul>
+
+</body></html>
